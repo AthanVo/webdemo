@@ -286,6 +286,7 @@
       color: #7b5a64;
       padding: 0.5rem;
       animation: float-in 0.55s ease both;
+      overflow: hidden;
     }
 
     .media-card:nth-child(2) { animation-delay: 0.07s; }
@@ -304,6 +305,14 @@
       letter-spacing: 0.17em;
       font-weight: 700;
       margin-top: 0.45rem;
+    }
+
+    .media-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: calc(var(--radius-sm) - 4px);
+      display: block;
     }
 
     .hero-badge {
@@ -407,6 +416,15 @@
       color: #8f6071;
       font-size: 1.2rem;
       letter-spacing: 0.08em;
+    }
+
+    .product-image img,
+    .detail-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border-radius: inherit;
     }
 
     .product-body {
@@ -1019,10 +1037,10 @@
 
         <div class="hero-media" aria-hidden="true">
           <div class="media-grid">
-            <div class="media-card"><strong>NAME</strong><span>Keychain</span></div>
-            <div class="media-card"><strong>MIX</strong><span>Charm Set</span></div>
-            <div class="media-card"><strong>STRAP</strong><span>Phone Strap</span></div>
-            <div class="media-card"><strong>GIFT</strong><span>Unisex</span></div>
+            <div class="media-card"><img src="z7650513596180_4b3d5148ff51768bca9333e26a0126d0.jpg" alt="Leora handmade accessory 1"></div>
+            <div class="media-card"><img src="z7650513706982_b22e7e0c2caca1feb466bbd01ed93c29.jpg" alt="Leora handmade accessory 2"></div>
+            <div class="media-card"><img src="z7650513810544_f12d65f866b9cec4e0e1364b7a0fddcf.jpg" alt="Leora handmade accessory 3"></div>
+            <div class="media-card"><img src="z7650513918241_d8f1b07ea1dd298f1dea60b03ca6060c.jpg" alt="Leora handmade accessory 4"></div>
           </div>
           <div class="hero-badge" data-i18n="hero.badge">Premium Handmade</div>
         </div>
@@ -1065,7 +1083,7 @@
         </div>
 
         <article class="detail-panel">
-          <div class="detail-image"><span id="detailImage">LEORA DETAIL</span></div>
+          <div class="detail-image" id="detailImageWrap"><img id="detailImage" src="z7650513596180_4b3d5148ff51768bca9333e26a0126d0.jpg" alt="Leora product detail image"></div>
           <div class="detail-content">
             <h3 id="detailName"></h3>
             <div class="price" id="detailPrice"></div>
@@ -1342,7 +1360,8 @@
         price: 85000,
         descriptionVi: "Moc khoa lam tay tu chuoi va khoen kim loai nham, gon nhe va ben.",
         descriptionEn: "Handcrafted keychain made with beads and matte metal ring, lightweight and durable.",
-        visual: "HANDMADE KEY"
+        visual: "HANDMADE KEY",
+        image: "z7650513596180_4b3d5148ff51768bca9333e26a0126d0.jpg"
       },
       {
         id: "p2",
@@ -1353,7 +1372,8 @@
         price: 99000,
         descriptionVi: "Them ten rieng bang ky tu de tao mon qua unisex doc ban.",
         descriptionEn: "Add personalized text to create a unique unisex gift.",
-        visual: "YOUR NAME"
+        visual: "YOUR NAME",
+        image: "z7650513706982_b22e7e0c2caca1feb466bbd01ed93c29.jpg"
       },
       {
         id: "p3",
@@ -1364,7 +1384,8 @@
         price: 69000,
         descriptionVi: "Charm nho xinh de mix voi tui xach hoac op lung dien thoai.",
         descriptionEn: "Small decorative charm for bags or phone cases.",
-        visual: "CHARM MIX"
+        visual: "CHARM MIX",
+        image: "z7650513810544_f12d65f866b9cec4e0e1364b7a0fddcf.jpg"
       },
       {
         id: "p4",
@@ -1375,7 +1396,8 @@
         price: 119000,
         descriptionVi: "Day deo dien thoai phong cach toi gian, de tuy bien mau va charm.",
         descriptionEn: "Minimal phone strap with customizable color and charm style.",
-        visual: "PHONE STRAP"
+        visual: "PHONE STRAP",
+        image: "z7650513918241_d8f1b07ea1dd298f1dea60b03ca6060c.jpg"
       }
     ];
 
@@ -1487,7 +1509,7 @@
         .map((product) => {
           return `
             <article class="product-card">
-              <div class="product-image"><span>${product.visual}</span></div>
+              <div class="product-image"><img src="${product.image}" alt="${localizedName(product)}"></div>
               <div class="product-body">
                 <div class="product-chip">${localizedTag(product)}</div>
                 <h3 class="product-name">${localizedName(product)}</h3>
@@ -1509,7 +1531,8 @@
       detailName.textContent = localizedName(product);
       detailPrice.textContent = formatPrice(product.price);
       detailDesc.textContent = localizedDesc(product) || t("detail.defaultDesc");
-      detailImage.textContent = product.visual;
+      detailImage.src = product.image;
+      detailImage.alt = localizedName(product);
     }
 
     function renderColorDots() {
