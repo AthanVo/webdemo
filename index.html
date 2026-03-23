@@ -1,0 +1,1786 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leora Atelier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #fffaf9;
+      --surface: #ffffff;
+      --surface-soft: #fff2f4;
+      --surface-rose: #f9dce3;
+      --surface-petal: #f4e7ef;
+      --text: #2d2225;
+      --text-soft: #705a61;
+      --line: #efd8df;
+      --accent: #c9708c;
+      --accent-strong: #a94f6f;
+      --mint: #d8ebe3;
+      --shadow: 0 16px 45px rgba(170, 101, 124, 0.13);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --container: min(1180px, 92vw);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 8% 10%, rgba(249, 220, 227, 0.85), transparent 36%),
+        radial-gradient(circle at 92% 20%, rgba(216, 235, 227, 0.8), transparent 30%),
+        radial-gradient(circle at 74% 88%, rgba(244, 231, 239, 0.7), transparent 35%),
+        var(--bg);
+      color: var(--text);
+      font-family: "Manrope", sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+      background: rgba(255, 250, 249, 0.86);
+      border-bottom: 1px solid rgba(239, 216, 223, 0.8);
+    }
+
+    .header-inner {
+      width: var(--container);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      align-items: center;
+      gap: 1.2rem;
+      padding: 0.95rem 0;
+    }
+
+    .brand {
+      font-family: "Fraunces", serif;
+      font-size: 1.55rem;
+      letter-spacing: 0.05em;
+      font-weight: 400;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.35rem;
+    }
+
+    .brand span {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.28em;
+      color: var(--text-soft);
+      font-family: "Manrope", sans-serif;
+      font-weight: 600;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .main-nav a {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-soft);
+      transition: color 0.2s ease;
+    }
+
+    .main-nav a:hover {
+      color: var(--accent-strong);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.6rem;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-soft);
+      font-size: 0.72rem;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      padding: 0.36rem 0.72rem;
+      cursor: pointer;
+      font-weight: 700;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .icon-btn {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: 999px;
+      font-size: 0.72rem;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      padding: 0.45rem 0.82rem;
+      cursor: pointer;
+      color: var(--text-soft);
+      font-weight: 700;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent);
+    }
+
+    .container {
+      width: var(--container);
+      margin: 0 auto;
+    }
+
+    .hero {
+      padding: 2.6rem 0 2.4rem;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 1.4rem;
+      align-items: stretch;
+    }
+
+    .hero-copy {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(250, 236, 241, 0.95));
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      animation: rise-in 0.7s ease both;
+    }
+
+    .kicker {
+      font-size: 0.66rem;
+      letter-spacing: 0.29em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      margin-bottom: 0.9rem;
+      font-weight: 700;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: "Fraunces", serif;
+      line-height: 1.1;
+      font-weight: 400;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.7vw, 3.7rem);
+      letter-spacing: 0.01em;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 em {
+      color: var(--accent-strong);
+      font-style: italic;
+    }
+
+    .hero p {
+      color: var(--text-soft);
+      max-width: 42ch;
+    }
+
+    .cta-row {
+      margin-top: 1.5rem;
+      display: flex;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 0.77rem 1.2rem;
+      font-size: 0.74rem;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--accent-strong);
+      color: #fff;
+    }
+
+    .btn-soft {
+      background: #fff;
+      color: var(--text-soft);
+      border: 1px solid var(--line);
+    }
+
+    .hero-media {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      background: linear-gradient(150deg, #fce8ee, #f7dce4 60%, #efe4ef);
+      position: relative;
+      min-height: 380px;
+      animation: rise-in 0.8s ease both;
+    }
+
+    .media-grid {
+      height: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.7rem;
+      padding: 1rem;
+    }
+
+    .media-card {
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      background: rgba(255, 255, 255, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #7b5a64;
+      padding: 0.5rem;
+      animation: float-in 0.55s ease both;
+    }
+
+    .media-card:nth-child(2) { animation-delay: 0.07s; }
+    .media-card:nth-child(3) { animation-delay: 0.14s; }
+    .media-card:nth-child(4) { animation-delay: 0.21s; }
+
+    .media-card strong {
+      font-family: "Fraunces", serif;
+      font-size: 1.35rem;
+      letter-spacing: 0.05em;
+    }
+
+    .media-card span {
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.17em;
+      font-weight: 700;
+      margin-top: 0.45rem;
+    }
+
+    .hero-badge {
+      position: absolute;
+      right: 1rem;
+      bottom: 1rem;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      padding: 0.35rem 0.74rem;
+      color: var(--text-soft);
+      font-size: 0.66rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .ticker {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+      background: rgba(255, 242, 244, 0.75);
+      margin: 0.8rem 0 0;
+    }
+
+    .ticker-track {
+      display: inline-flex;
+      white-space: nowrap;
+      animation: ticker-scroll 20s linear infinite;
+      gap: 2rem;
+      padding: 0.72rem 0;
+    }
+
+    .ticker-item {
+      font-size: 0.66rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      font-weight: 700;
+    }
+
+    section {
+      padding: 3rem 0;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.7rem, 2.2vw, 2.3rem);
+    }
+
+    .section-head p {
+      color: var(--text-soft);
+      max-width: 56ch;
+      font-size: 0.95rem;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(184, 136, 152, 0.09);
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      animation: rise-in 0.5s ease both;
+    }
+
+    .product-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 30px rgba(184, 136, 152, 0.17);
+    }
+
+    .product-image {
+      aspect-ratio: 1 / 1;
+      background: linear-gradient(150deg, #f7d6df, #fbeaf0 65%, #efe6f0);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0.9rem;
+    }
+
+    .product-image span {
+      font-family: "Fraunces", serif;
+      color: #8f6071;
+      font-size: 1.2rem;
+      letter-spacing: 0.08em;
+    }
+
+    .product-body {
+      padding: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      flex: 1;
+    }
+
+    .product-chip {
+      align-self: flex-start;
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 0.15rem 0.45rem;
+      color: var(--text-soft);
+      font-weight: 700;
+      background: var(--surface-soft);
+    }
+
+    .product-name {
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .product-meta {
+      color: var(--text-soft);
+      font-size: 0.9rem;
+    }
+
+    .product-actions {
+      margin-top: auto;
+      display: flex;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-sm {
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--text-soft);
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      font-weight: 700;
+      padding: 0.46rem 0.7rem;
+      cursor: pointer;
+    }
+
+    .btn-sm.primary {
+      background: var(--accent-strong);
+      border-color: var(--accent-strong);
+      color: #fff;
+    }
+
+    .detail-panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: 1.25rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+
+    .detail-image {
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line);
+      background: linear-gradient(160deg, #f9dce3, #fceef3);
+      min-height: 320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    .detail-image span {
+      font-family: "Fraunces", serif;
+      font-size: 1.8rem;
+      color: #8f6071;
+      letter-spacing: 0.09em;
+    }
+
+    .detail-content h3 {
+      font-size: clamp(1.45rem, 2.2vw, 2rem);
+      margin-bottom: 0.45rem;
+    }
+
+    .price {
+      font-size: 1.14rem;
+      color: var(--accent-strong);
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+
+    .detail-content p {
+      color: var(--text-soft);
+      margin-bottom: 0.9rem;
+      font-size: 0.95rem;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.7rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.32rem;
+    }
+
+    .field label {
+      font-size: 0.68rem;
+      color: var(--text-soft);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .field select,
+    .field input,
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--text);
+      padding: 0.56rem 0.64rem;
+      font: inherit;
+    }
+
+    .qty-row {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-top: 0.3rem;
+      flex-wrap: wrap;
+    }
+
+    .qty-row input {
+      width: 80px;
+    }
+
+    .custom-area {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      background: var(--surface);
+    }
+
+    .custom-controls {
+      padding: 1.2rem;
+      background: linear-gradient(170deg, #ffffff, #fff1f5);
+      border-right: 1px solid var(--line);
+    }
+
+    .custom-controls h3 {
+      font-size: 1.7rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .custom-controls p {
+      color: var(--text-soft);
+      margin-bottom: 0.9rem;
+      font-size: 0.92rem;
+    }
+
+    .color-row {
+      display: flex;
+      gap: 0.45rem;
+      margin: 0.45rem 0 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .color-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+
+    .color-dot.active {
+      border-color: var(--text);
+    }
+
+    .charm-library {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      margin-top: 0.45rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .tag {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 999px;
+      padding: 0.34rem 0.58rem;
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-soft);
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .selected-list {
+      display: grid;
+      gap: 0.45rem;
+      margin: 0.5rem 0 0.8rem;
+    }
+
+    .selected-item {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 0.38rem 0.5rem;
+      background: #fff;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.5rem;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--text-soft);
+    }
+
+    .inline-actions {
+      display: inline-flex;
+      gap: 0.28rem;
+    }
+
+    .tiny-btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 6px;
+      padding: 0.16rem 0.34rem;
+      font-size: 0.67rem;
+      cursor: pointer;
+      color: var(--text-soft);
+      font-weight: 700;
+    }
+
+    .custom-preview {
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.9rem;
+      background: linear-gradient(150deg, #f8dfe6, #f4e9ef 65%, #fff);
+    }
+
+    .preview-board {
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, 0.58);
+      border-radius: var(--radius-md);
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 0.7rem;
+      padding: 0.85rem;
+      color: #7a5b65;
+    }
+
+    .strap {
+      width: min(270px, 88%);
+      height: 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(94, 71, 79, 0.15);
+    }
+
+    .preview-name {
+      font-family: "Fraunces", serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.08em;
+    }
+
+    .preview-charms {
+      display: flex;
+      gap: 0.35rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      min-height: 28px;
+    }
+
+    .preview-charms span {
+      border: 1px solid rgba(94, 71, 79, 0.2);
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 999px;
+      padding: 0.2rem 0.48rem;
+      font-size: 0.67rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .custom-price {
+      text-align: center;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent-strong);
+    }
+
+    .about-contact {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .panel h3 {
+      font-size: 1.7rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .panel p {
+      color: var(--text-soft);
+      margin-bottom: 0.7rem;
+    }
+
+    .social-list {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-top: 0.5rem;
+    }
+
+    .social-list a {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 0.36rem 0.72rem;
+      font-size: 0.69rem;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      color: var(--text-soft);
+      font-weight: 700;
+      background: #fff;
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 0.6rem;
+    }
+
+    .contact-form textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .footer {
+      padding: 2rem 0 2.5rem;
+      color: var(--text-soft);
+      font-size: 0.78rem;
+      text-align: center;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      right: 0;
+      top: 0;
+      width: min(400px, 96vw);
+      height: 100dvh;
+      background: #fff;
+      border-left: 1px solid var(--line);
+      box-shadow: -16px 0 40px rgba(130, 90, 103, 0.15);
+      z-index: 220;
+      transform: translateX(102%);
+      transition: transform 0.25s ease;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+    }
+
+    .cart-drawer.open {
+      transform: translateX(0);
+    }
+
+    .cart-head,
+    .cart-foot {
+      padding: 0.95rem;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-soft);
+    }
+
+    .cart-foot {
+      border-top: 1px solid var(--line);
+      border-bottom: 0;
+      background: #fff;
+    }
+
+    .cart-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cart-head strong {
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.74rem;
+    }
+
+    .close-btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 8px;
+      cursor: pointer;
+      padding: 0.2rem 0.55rem;
+      color: var(--text-soft);
+      font-weight: 700;
+    }
+
+    .cart-items {
+      overflow: auto;
+      padding: 0.85rem;
+      display: grid;
+      gap: 0.55rem;
+      align-content: start;
+    }
+
+    .cart-item {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 0.55rem;
+      font-size: 0.82rem;
+    }
+
+    .cart-item-title {
+      font-weight: 700;
+      margin-bottom: 0.15rem;
+    }
+
+    .cart-item-meta {
+      color: var(--text-soft);
+      font-size: 0.76rem;
+    }
+
+    .cart-empty {
+      color: var(--text-soft);
+      text-align: center;
+      margin-top: 2rem;
+    }
+
+    .subtotal {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.4rem;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .cod-note {
+      color: var(--text-soft);
+      font-size: 0.78rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(58, 33, 42, 0.26);
+      z-index: 210;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .overlay.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    @keyframes ticker-scroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    @keyframes rise-in {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes float-in {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .products-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .hero,
+      .detail-panel,
+      .custom-area,
+      .about-contact {
+        grid-template-columns: 1fr;
+      }
+
+      .custom-controls {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .hero-media {
+        min-height: 320px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .header-inner {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+      }
+
+      .main-nav {
+        justify-content: flex-start;
+      }
+
+      .header-actions {
+        justify-content: flex-start;
+      }
+
+      .products-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .options {
+        grid-template-columns: 1fr;
+      }
+
+      .section-head {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay" id="overlay"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#home" class="brand">Leora <span>Atelier</span></a>
+
+      <nav class="main-nav">
+        <a href="#home" data-i18n="nav.home">Trang chu</a>
+        <a href="#products" data-i18n="nav.products">San pham</a>
+        <a href="#product-detail" data-i18n="nav.detail">Chi tiet</a>
+        <a href="#about" data-i18n="nav.about">Gioi thieu</a>
+        <a href="#contact" data-i18n="nav.contact">Lien he</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" aria-label="Language switch">
+          <button class="lang-btn active" data-lang="vi">VI</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button class="icon-btn" id="cartToggle">Bag (0)</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="hero" id="home">
+        <div class="hero-copy">
+          <p class="kicker" data-i18n="hero.kicker">Handmade Unisex Accessories</p>
+          <h1 data-i18n="hero.title">Tinh gian de thuong, <em>ca nhan cho rieng ban.</em></h1>
+          <p data-i18n="hero.desc">Moc khoa, charm va day deo dien thoai phong cach premium. Moi thiet ke duoc tinh chinh de ban mang theo mot dau an rieng moi ngay.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#products" data-i18n="hero.ctaShop">Shop now</a>
+            <a class="btn btn-soft" href="#custom" data-i18n="hero.ctaCustom">Custom charm</a>
+          </div>
+        </div>
+
+        <div class="hero-media" aria-hidden="true">
+          <div class="media-grid">
+            <div class="media-card"><strong>NAME</strong><span>Keychain</span></div>
+            <div class="media-card"><strong>MIX</strong><span>Charm Set</span></div>
+            <div class="media-card"><strong>STRAP</strong><span>Phone Strap</span></div>
+            <div class="media-card"><strong>GIFT</strong><span>Unisex</span></div>
+          </div>
+          <div class="hero-badge" data-i18n="hero.badge">Premium Handmade</div>
+        </div>
+      </section>
+    </div>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span class="ticker-item">Leora Atelier</span>
+        <span class="ticker-item">Custom name keychain</span>
+        <span class="ticker-item">Mix charm your way</span>
+        <span class="ticker-item">COD checkout available</span>
+        <span class="ticker-item">Premium pastel aesthetic</span>
+        <span class="ticker-item">Leora Atelier</span>
+        <span class="ticker-item">Custom name keychain</span>
+        <span class="ticker-item">Mix charm your way</span>
+        <span class="ticker-item">COD checkout available</span>
+        <span class="ticker-item">Premium pastel aesthetic</span>
+      </div>
+    </div>
+
+    <div class="container">
+      <section id="products">
+        <div class="section-head">
+          <div>
+            <p class="kicker" data-i18n="products.kicker">Collection</p>
+            <h2 data-i18n="products.title">San pham noi bat</h2>
+          </div>
+          <p data-i18n="products.desc">Danh sach san pham gom moc khoa handmade, moc khoa ca nhan hoa, charm trang tri va day deo dien thoai. Tat ca deu unisex, tre trung va de tuy bien.</p>
+        </div>
+        <div class="products-grid" id="productsGrid"></div>
+      </section>
+
+      <section id="product-detail">
+        <div class="section-head">
+          <div>
+            <p class="kicker" data-i18n="detail.kicker">Product detail</p>
+            <h2 data-i18n="detail.title">Chi tiet san pham</h2>
+          </div>
+        </div>
+
+        <article class="detail-panel">
+          <div class="detail-image"><span id="detailImage">LEORA DETAIL</span></div>
+          <div class="detail-content">
+            <h3 id="detailName"></h3>
+            <div class="price" id="detailPrice"></div>
+            <p id="detailDesc"></p>
+
+            <div class="options">
+              <div class="field">
+                <label for="detailCharm" data-i18n="detail.optionCharm">Charm style</label>
+                <select id="detailCharm">
+                  <option value="Minimal">Minimal</option>
+                  <option value="Star">Star</option>
+                  <option value="Heart">Heart</option>
+                  <option value="Cloud">Cloud</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="detailColor" data-i18n="detail.optionColor">Color</label>
+                <select id="detailColor">
+                  <option value="Rose">Rose Pink</option>
+                  <option value="Snow">Snow White</option>
+                  <option value="Mint">Soft Mint</option>
+                  <option value="Dust">Dusty Lilac</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="detailText" data-i18n="detail.optionText">Custom text</label>
+                <input id="detailText" type="text" maxlength="12" placeholder="LEORA" data-i18n-placeholder="detail.textPlaceholder">
+              </div>
+
+              <div class="field">
+                <label for="detailQty" data-i18n="detail.optionQty">Quantity</label>
+                <input id="detailQty" type="number" min="1" value="1">
+              </div>
+            </div>
+
+            <div class="qty-row">
+              <button class="btn btn-primary" id="detailAddBtn" data-i18n="detail.addToCart">Them vao gio hang</button>
+              <button class="btn btn-soft" id="detailShopBtn" data-i18n="detail.backToProducts">Xem them san pham</button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section id="custom">
+        <div class="section-head">
+          <div>
+            <p class="kicker" data-i18n="custom.kicker">Special feature</p>
+            <h2 data-i18n="custom.title">Custom charm truc tiep</h2>
+          </div>
+          <p data-i18n="custom.desc">Chon charm, mau sac, chu cai va sap xep thu tu charm ngay tren giao dien. Gia duoc cap nhat theo thoi gian thuc truoc khi them vao gio hang.</p>
+        </div>
+
+        <div class="custom-area">
+          <div class="custom-controls">
+            <h3 data-i18n="custom.builderTitle">Build your own piece</h3>
+            <p data-i18n="custom.builderHint">Moi charm them vao se tang gia. Ban co the xoa hoac doi vi tri charm de chot phien ban ca nhan.</p>
+
+            <div class="field">
+              <label for="customName" data-i18n="custom.nameLabel">Ten / chu</label>
+              <input id="customName" type="text" maxlength="12" placeholder="LEORA" data-i18n-placeholder="custom.namePlaceholder">
+            </div>
+
+            <div class="field">
+              <label data-i18n="custom.colorLabel">Mau day</label>
+              <div class="color-row" id="colorRow"></div>
+            </div>
+
+            <div class="field">
+              <label data-i18n="custom.charmLabel">Them charm</label>
+              <div class="charm-library" id="charmLibrary"></div>
+            </div>
+
+            <div class="field">
+              <label data-i18n="custom.selectedLabel">Charm da chon</label>
+              <div class="selected-list" id="selectedCharmList"></div>
+            </div>
+
+            <button class="btn btn-primary" id="addCustomToCart" data-i18n="custom.addToCart">Them ban custom vao gio hang</button>
+          </div>
+
+          <div class="custom-preview">
+            <div class="preview-board">
+              <div class="strap" id="previewStrap"></div>
+              <div class="preview-name" id="previewName">LEORA</div>
+              <div class="preview-charms" id="previewCharms"></div>
+            </div>
+            <div class="custom-price" id="customPrice"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="about-contact" id="about">
+        <article class="panel">
+          <p class="kicker" data-i18n="about.kicker">About us</p>
+          <h3 data-i18n="about.title">Cau chuyen Leora Atelier</h3>
+          <p data-i18n="about.p1">Leora Atelier duoc xay dung tu y tuong rang nhung phu kien nho co the truyen tai tinh cach lon. Moi san pham deu duoc lam thu cong, giu tinh toi gian va su tinh te trong tung chi tiet.</p>
+          <p data-i18n="about.p2">Thuong hieu huong den trai nghiem ca nhan hoa: ten rieng, charm rieng, mau rieng. De moi khach hang so huu mot mon phu kien khong giong bat ky ai.</p>
+        </article>
+
+        <article class="panel" id="contact">
+          <p class="kicker" data-i18n="contact.kicker">Contact</p>
+          <h3 data-i18n="contact.title">Lien he dat hang</h3>
+          <p data-i18n="contact.desc">Theo doi Leora Atelier tren social va gui thong tin de duoc tu van nhanh.</p>
+          <div class="social-list">
+            <a href="#" aria-label="Instagram">Instagram</a>
+            <a href="#" aria-label="TikTok">TikTok</a>
+            <a href="#" aria-label="Zalo">Zalo</a>
+          </div>
+
+          <form class="contact-form" id="contactForm">
+            <input type="text" id="contactName" placeholder="Ho ten" data-i18n-placeholder="contact.namePlaceholder">
+            <input type="tel" id="contactPhone" placeholder="So dien thoai" data-i18n-placeholder="contact.phonePlaceholder">
+            <textarea id="contactMessage" placeholder="Noi dung nhu cau" data-i18n-placeholder="contact.messagePlaceholder"></textarea>
+            <button class="btn btn-soft" type="submit" data-i18n="contact.submit">Gui lien he</button>
+          </form>
+        </article>
+      </section>
+
+      <footer class="footer" data-i18n="footer.copy">Leora Atelier - Handmade accessories with premium minimalist style.</footer>
+    </div>
+  </main>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart">
+    <div class="cart-head">
+      <strong data-i18n="cart.title">Gio hang</strong>
+      <button class="close-btn" id="closeCart">X</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-foot">
+      <div class="subtotal">
+        <span data-i18n="cart.subtotal">Tam tinh</span>
+        <span id="cartSubtotal">0 VND</span>
+      </div>
+      <p class="cod-note" data-i18n="cart.cod">Thanh toan uu tien COD (nhan hang moi tra tien).</p>
+      <button class="btn btn-primary" id="checkoutBtn" data-i18n="cart.checkout">Dat hang COD</button>
+    </div>
+  </aside>
+
+  <script>
+    const i18n = {
+      vi: {
+        "nav.home": "Trang chu",
+        "nav.products": "San pham",
+        "nav.detail": "Chi tiet",
+        "nav.about": "Gioi thieu",
+        "nav.contact": "Lien he",
+        "hero.kicker": "Handmade Unisex Accessories",
+        "hero.title": "Tinh gian de thuong, <em>ca nhan cho rieng ban.</em>",
+        "hero.desc": "Moc khoa, charm va day deo dien thoai phong cach premium. Moi thiet ke duoc tinh chinh de ban mang theo mot dau an rieng moi ngay.",
+        "hero.ctaShop": "Shop now",
+        "hero.ctaCustom": "Custom charm",
+        "hero.badge": "Premium Handmade",
+        "products.kicker": "Collection",
+        "products.title": "San pham noi bat",
+        "products.desc": "Danh sach san pham gom moc khoa handmade, moc khoa ca nhan hoa, charm trang tri va day deo dien thoai. Tat ca deu unisex, tre trung va de tuy bien.",
+        "detail.kicker": "Product detail",
+        "detail.title": "Chi tiet san pham",
+        "detail.optionCharm": "Kieu charm",
+        "detail.optionColor": "Mau sac",
+        "detail.optionText": "Chu tuy chinh",
+        "detail.optionQty": "So luong",
+        "detail.addToCart": "Them vao gio hang",
+        "detail.backToProducts": "Xem them san pham",
+        "detail.textPlaceholder": "Ten cua ban",
+        "custom.kicker": "Tinh nang dac biet",
+        "custom.title": "Custom charm truc tiep",
+        "custom.desc": "Chon charm, mau sac, chu cai va sap xep thu tu charm ngay tren giao dien. Gia duoc cap nhat theo thoi gian thuc truoc khi them vao gio hang.",
+        "custom.builderTitle": "Build your own piece",
+        "custom.builderHint": "Moi charm them vao se tang gia. Ban co the xoa hoac doi vi tri charm de chot phien ban ca nhan.",
+        "custom.nameLabel": "Ten / chu",
+        "custom.namePlaceholder": "Nhap ten",
+        "custom.colorLabel": "Mau day",
+        "custom.charmLabel": "Them charm",
+        "custom.selectedLabel": "Charm da chon",
+        "custom.addToCart": "Them ban custom vao gio hang",
+        "about.kicker": "Gioi thieu",
+        "about.title": "Cau chuyen Leora Atelier",
+        "about.p1": "Leora Atelier duoc xay dung tu y tuong rang nhung phu kien nho co the truyen tai tinh cach lon. Moi san pham deu duoc lam thu cong, giu tinh toi gian va su tinh te trong tung chi tiet.",
+        "about.p2": "Thuong hieu huong den trai nghiem ca nhan hoa: ten rieng, charm rieng, mau rieng. De moi khach hang so huu mot mon phu kien khong giong bat ky ai.",
+        "contact.kicker": "Lien he",
+        "contact.title": "Lien he dat hang",
+        "contact.desc": "Theo doi Leora Atelier tren social va gui thong tin de duoc tu van nhanh.",
+        "contact.namePlaceholder": "Ho ten",
+        "contact.phonePlaceholder": "So dien thoai",
+        "contact.messagePlaceholder": "Noi dung nhu cau",
+        "contact.submit": "Gui lien he",
+        "footer.copy": "Leora Atelier - Handmade accessories with premium minimalist style.",
+        "cart.title": "Gio hang",
+        "cart.subtotal": "Tam tinh",
+        "cart.cod": "Thanh toan uu tien COD (nhan hang moi tra tien).",
+        "cart.checkout": "Dat hang COD",
+        "cart.empty": "Chua co san pham nao trong gio.",
+        "cart.success": "Da them vao gio hang.",
+        "cart.checkoutDone": "Cam on ban. Don COD da duoc tao (mo phong).",
+        "contact.sent": "Cam on ban. Leora Atelier se lien he som nhat.",
+        "detail.defaultDesc": "Phu kien unisex, toi gian va premium. Co the ca nhan hoa theo ten, mau va charm.",
+        "products.view": "Xem chi tiet",
+        "products.add": "Them gio",
+        "custom.noCharms": "Chua co charm. Hay them tu thu vien.",
+        "custom.previewEmpty": "No charm yet"
+      },
+      en: {
+        "nav.home": "Home",
+        "nav.products": "Products",
+        "nav.detail": "Detail",
+        "nav.about": "About",
+        "nav.contact": "Contact",
+        "hero.kicker": "Handmade Unisex Accessories",
+        "hero.title": "Minimal with meaning, <em>personal for you.</em>",
+        "hero.desc": "Premium keychains, charms, and phone straps. Every piece is handcrafted and refined so you can carry your own story every day.",
+        "hero.ctaShop": "Shop now",
+        "hero.ctaCustom": "Custom charm",
+        "hero.badge": "Premium Handmade",
+        "products.kicker": "Collection",
+        "products.title": "Featured products",
+        "products.desc": "Browse handmade keychains, personalized name keychains, decorative charms, and phone straps. All pieces are unisex, modern, and customizable.",
+        "detail.kicker": "Product detail",
+        "detail.title": "Product detail",
+        "detail.optionCharm": "Charm style",
+        "detail.optionColor": "Color",
+        "detail.optionText": "Custom text",
+        "detail.optionQty": "Quantity",
+        "detail.addToCart": "Add to cart",
+        "detail.backToProducts": "Browse more",
+        "detail.textPlaceholder": "Your name",
+        "custom.kicker": "Special feature",
+        "custom.title": "Live custom charm",
+        "custom.desc": "Choose charms, color, and text. Reorder charm positions and watch the preview update with auto-pricing in real time.",
+        "custom.builderTitle": "Build your own piece",
+        "custom.builderHint": "Each added charm increases price. Remove or reorder charms to finalize your own version.",
+        "custom.nameLabel": "Name / text",
+        "custom.namePlaceholder": "Type your name",
+        "custom.colorLabel": "Strap color",
+        "custom.charmLabel": "Add charms",
+        "custom.selectedLabel": "Selected charms",
+        "custom.addToCart": "Add custom design to cart",
+        "about.kicker": "About",
+        "about.title": "The Leora Atelier story",
+        "about.p1": "Leora Atelier was built on the idea that tiny accessories can carry a big identity. Every product is handmade with a minimalist and refined finish.",
+        "about.p2": "The brand is focused on personalization: your text, your charms, your color. Each piece feels unique and personal to its owner.",
+        "contact.kicker": "Contact",
+        "contact.title": "Contact us",
+        "contact.desc": "Follow Leora Atelier on social and send your request for quick support.",
+        "contact.namePlaceholder": "Your name",
+        "contact.phonePlaceholder": "Phone number",
+        "contact.messagePlaceholder": "Your message",
+        "contact.submit": "Send request",
+        "footer.copy": "Leora Atelier - Handmade accessories with premium minimalist style.",
+        "cart.title": "Cart",
+        "cart.subtotal": "Subtotal",
+        "cart.cod": "Cash on delivery is prioritized for checkout.",
+        "cart.checkout": "Place COD order",
+        "cart.empty": "Your cart is currently empty.",
+        "cart.success": "Added to cart.",
+        "cart.checkoutDone": "Thank you. Your COD order has been created (demo).",
+        "contact.sent": "Thank you. Leora Atelier will contact you soon.",
+        "detail.defaultDesc": "Unisex accessory with a clean premium style. Can be personalized with text, colors, and charms.",
+        "products.view": "View details",
+        "products.add": "Add",
+        "custom.noCharms": "No charms selected yet. Add from the library.",
+        "custom.previewEmpty": "No charm yet"
+      }
+    };
+
+    const products = [
+      {
+        id: "p1",
+        nameVi: "Moc khoa handmade",
+        nameEn: "Handmade keychain",
+        tagVi: "Ban chay",
+        tagEn: "Best seller",
+        price: 85000,
+        descriptionVi: "Moc khoa lam tay tu chuoi va khoen kim loai nham, gon nhe va ben.",
+        descriptionEn: "Handcrafted keychain made with beads and matte metal ring, lightweight and durable.",
+        visual: "HANDMADE KEY"
+      },
+      {
+        id: "p2",
+        nameVi: "Moc khoa ca nhan hoa ten",
+        nameEn: "Personalized name keychain",
+        tagVi: "Custom",
+        tagEn: "Custom",
+        price: 99000,
+        descriptionVi: "Them ten rieng bang ky tu de tao mon qua unisex doc ban.",
+        descriptionEn: "Add personalized text to create a unique unisex gift.",
+        visual: "YOUR NAME"
+      },
+      {
+        id: "p3",
+        nameVi: "Charm trang tri tui, dien thoai",
+        nameEn: "Bag and phone charm",
+        tagVi: "Moi",
+        tagEn: "New",
+        price: 69000,
+        descriptionVi: "Charm nho xinh de mix voi tui xach hoac op lung dien thoai.",
+        descriptionEn: "Small decorative charm for bags or phone cases.",
+        visual: "CHARM MIX"
+      },
+      {
+        id: "p4",
+        nameVi: "Day deo dien thoai",
+        nameEn: "Phone strap",
+        tagVi: "Trend",
+        tagEn: "Trending",
+        price: 119000,
+        descriptionVi: "Day deo dien thoai phong cach toi gian, de tuy bien mau va charm.",
+        descriptionEn: "Minimal phone strap with customizable color and charm style.",
+        visual: "PHONE STRAP"
+      }
+    ];
+
+    const colors = [
+      { key: "Rose", code: "#f3c9d8" },
+      { key: "Snow", code: "#ffffff" },
+      { key: "Mint", code: "#d6e8df" },
+      { key: "Lilac", code: "#e5d8ea" },
+      { key: "Sand", code: "#f2dfd2" }
+    ];
+
+    const charmLibrary = ["Star", "Heart", "Cloud", "Moon", "Bow", "Leaf", "Pearl"];
+
+    const state = {
+      lang: "vi",
+      selectedProductId: products[0].id,
+      cart: [],
+      custom: {
+        text: "LEORA",
+        color: colors[0],
+        charms: ["Star", "Heart"]
+      }
+    };
+
+    const productsGrid = document.getElementById("productsGrid");
+    const detailName = document.getElementById("detailName");
+    const detailPrice = document.getElementById("detailPrice");
+    const detailDesc = document.getElementById("detailDesc");
+    const detailImage = document.getElementById("detailImage");
+    const detailText = document.getElementById("detailText");
+    const detailQty = document.getElementById("detailQty");
+    const detailCharm = document.getElementById("detailCharm");
+    const detailColor = document.getElementById("detailColor");
+
+    const cartToggle = document.getElementById("cartToggle");
+    const closeCart = document.getElementById("closeCart");
+    const cartDrawer = document.getElementById("cartDrawer");
+    const overlay = document.getElementById("overlay");
+    const cartItems = document.getElementById("cartItems");
+    const cartSubtotal = document.getElementById("cartSubtotal");
+    const checkoutBtn = document.getElementById("checkoutBtn");
+
+    const colorRow = document.getElementById("colorRow");
+    const charmLibraryEl = document.getElementById("charmLibrary");
+    const selectedCharmList = document.getElementById("selectedCharmList");
+    const customName = document.getElementById("customName");
+    const previewName = document.getElementById("previewName");
+    const previewStrap = document.getElementById("previewStrap");
+    const previewCharms = document.getElementById("previewCharms");
+    const customPrice = document.getElementById("customPrice");
+    const addCustomToCart = document.getElementById("addCustomToCart");
+
+    const contactForm = document.getElementById("contactForm");
+    const detailAddBtn = document.getElementById("detailAddBtn");
+    const detailShopBtn = document.getElementById("detailShopBtn");
+
+    const VND = new Intl.NumberFormat("vi-VN", { style: "currency", currency: "VND", maximumFractionDigits: 0 });
+
+    function t(key) {
+      return i18n[state.lang][key] || key;
+    }
+
+    function formatPrice(value) {
+      return VND.format(value);
+    }
+
+    function getProductById(id) {
+      return products.find((p) => p.id === id) || products[0];
+    }
+
+    function localizedName(product) {
+      return state.lang === "vi" ? product.nameVi : product.nameEn;
+    }
+
+    function localizedTag(product) {
+      return state.lang === "vi" ? product.tagVi : product.tagEn;
+    }
+
+    function localizedDesc(product) {
+      return state.lang === "vi" ? product.descriptionVi : product.descriptionEn;
+    }
+
+    function renderI18n() {
+      document.documentElement.lang = state.lang;
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.dataset.i18n;
+        el.innerHTML = t(key);
+      });
+
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+        const key = el.dataset.i18nPlaceholder;
+        el.placeholder = t(key);
+      });
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.lang === state.lang);
+      });
+
+      renderProducts();
+      renderDetailPanel();
+      renderCustomPreview();
+      renderSelectedCharmList();
+      renderCart();
+    }
+
+    function renderProducts() {
+      productsGrid.innerHTML = products
+        .map((product) => {
+          return `
+            <article class="product-card">
+              <div class="product-image"><span>${product.visual}</span></div>
+              <div class="product-body">
+                <div class="product-chip">${localizedTag(product)}</div>
+                <h3 class="product-name">${localizedName(product)}</h3>
+                <p class="product-meta">${formatPrice(product.price)}</p>
+                <p class="product-meta">${localizedDesc(product)}</p>
+                <div class="product-actions">
+                  <button class="btn-sm" data-action="view" data-id="${product.id}">${t("products.view")}</button>
+                  <button class="btn-sm primary" data-action="add" data-id="${product.id}">${t("products.add")}</button>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    function renderDetailPanel() {
+      const product = getProductById(state.selectedProductId);
+      detailName.textContent = localizedName(product);
+      detailPrice.textContent = formatPrice(product.price);
+      detailDesc.textContent = localizedDesc(product) || t("detail.defaultDesc");
+      detailImage.textContent = product.visual;
+    }
+
+    function renderColorDots() {
+      colorRow.innerHTML = colors
+        .map((color) => {
+          const active = state.custom.color.key === color.key ? "active" : "";
+          return `<button class="color-dot ${active}" data-color="${color.key}" style="background:${color.code}"></button>`;
+        })
+        .join("");
+    }
+
+    function renderCharmLibrary() {
+      charmLibraryEl.innerHTML = charmLibrary
+        .map((charm) => `<button class="tag" data-charm="${charm}">${charm}</button>`)
+        .join("");
+    }
+
+    function renderSelectedCharmList() {
+      if (state.custom.charms.length === 0) {
+        selectedCharmList.innerHTML = `<p class="product-meta">${t("custom.noCharms")}</p>`;
+        return;
+      }
+
+      selectedCharmList.innerHTML = state.custom.charms
+        .map((charm, index) => {
+          return `
+            <div class="selected-item">
+              <span>${index + 1}. ${charm}</span>
+              <span class="inline-actions">
+                <button class="tiny-btn" data-move="up" data-index="${index}">UP</button>
+                <button class="tiny-btn" data-move="down" data-index="${index}">DOWN</button>
+                <button class="tiny-btn" data-remove="${index}">DEL</button>
+              </span>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function customTotal() {
+      const base = 59000;
+      const charmCost = state.custom.charms.length * 12000;
+      const textCost = state.custom.text.trim() ? 18000 : 0;
+      return base + charmCost + textCost;
+    }
+
+    function renderCustomPreview() {
+      const text = state.custom.text.trim() || "LEORA";
+      previewName.textContent = text.toUpperCase();
+      previewStrap.style.background = state.custom.color.code;
+
+      if (state.custom.charms.length === 0) {
+        previewCharms.innerHTML = `<span>${t("custom.previewEmpty")}</span>`;
+      } else {
+        previewCharms.innerHTML = state.custom.charms.map((charm) => `<span>${charm}</span>`).join("");
+      }
+
+      customPrice.textContent = formatPrice(customTotal());
+    }
+
+    function addToCart(item) {
+      state.cart.push(item);
+      renderCart();
+      openCart();
+      alert(t("cart.success"));
+    }
+
+    function renderCart() {
+      cartToggle.textContent = `Bag (${state.cart.length})`;
+
+      if (state.cart.length === 0) {
+        cartItems.innerHTML = `<p class="cart-empty">${t("cart.empty")}</p>`;
+        cartSubtotal.textContent = formatPrice(0);
+        return;
+      }
+
+      cartItems.innerHTML = state.cart
+        .map((item) => {
+          return `
+            <article class="cart-item">
+              <p class="cart-item-title">${item.name}</p>
+              <p class="cart-item-meta">${item.meta}</p>
+              <p class="cart-item-meta">${item.qty} x ${formatPrice(item.price)} = ${formatPrice(item.price * item.qty)}</p>
+            </article>
+          `;
+        })
+        .join("");
+
+      const subtotal = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      cartSubtotal.textContent = formatPrice(subtotal);
+    }
+
+    function openCart() {
+      cartDrawer.classList.add("open");
+      overlay.classList.add("show");
+    }
+
+    function closeCartDrawer() {
+      cartDrawer.classList.remove("open");
+      overlay.classList.remove("show");
+    }
+
+    function addCurrentDetailToCart() {
+      const product = getProductById(state.selectedProductId);
+      const qty = Math.max(1, Number(detailQty.value) || 1);
+      const customText = detailText.value.trim();
+      const metaParts = [
+        `${t("detail.optionCharm")}: ${detailCharm.value}`,
+        `${t("detail.optionColor")}: ${detailColor.value}`
+      ];
+
+      if (customText) {
+        metaParts.push(`${t("detail.optionText")}: ${customText}`);
+      }
+
+      addToCart({
+        name: localizedName(product),
+        meta: metaParts.join(" | "),
+        qty,
+        price: product.price
+      });
+    }
+
+    function addCustomDesignToCart() {
+      const text = state.custom.text.trim() || "LEORA";
+      const charms = state.custom.charms.length ? state.custom.charms.join(", ") : "none";
+      addToCart({
+        name: `${state.lang === "vi" ? "Ban custom" : "Custom design"} - ${text.toUpperCase()}`,
+        meta: `${t("custom.colorLabel")}: ${state.custom.color.key} | ${t("custom.selectedLabel")}: ${charms}`,
+        qty: 1,
+        price: customTotal()
+      });
+    }
+
+    function initializeEvents() {
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.lang = btn.dataset.lang;
+          renderI18n();
+        });
+      });
+
+      productsGrid.addEventListener("click", (event) => {
+        const target = event.target;
+        if (!(target instanceof HTMLElement)) return;
+
+        const button = target.closest("button");
+        if (!button) return;
+
+        const id = button.dataset.id;
+        const action = button.dataset.action;
+        if (!id) return;
+
+        state.selectedProductId = id;
+        renderDetailPanel();
+
+        if (action === "add") {
+          const product = getProductById(id);
+          addToCart({
+            name: localizedName(product),
+            meta: t("detail.defaultDesc"),
+            qty: 1,
+            price: product.price
+          });
+        } else if (action === "view") {
+          document.getElementById("product-detail").scrollIntoView({ behavior: "smooth" });
+        }
+      });
+
+      detailAddBtn.addEventListener("click", addCurrentDetailToCart);
+      detailShopBtn.addEventListener("click", () => {
+        document.getElementById("products").scrollIntoView({ behavior: "smooth" });
+      });
+
+      cartToggle.addEventListener("click", openCart);
+      closeCart.addEventListener("click", closeCartDrawer);
+      overlay.addEventListener("click", closeCartDrawer);
+
+      checkoutBtn.addEventListener("click", () => {
+        if (state.cart.length === 0) {
+          alert(t("cart.empty"));
+          return;
+        }
+        alert(t("cart.checkoutDone"));
+        state.cart = [];
+        renderCart();
+        closeCartDrawer();
+      });
+
+      colorRow.addEventListener("click", (event) => {
+        const target = event.target;
+        if (!(target instanceof HTMLElement)) return;
+        const btn = target.closest("button[data-color]");
+        if (!btn) return;
+
+        const picked = colors.find((color) => color.key === btn.dataset.color);
+        if (!picked) return;
+
+        state.custom.color = picked;
+        renderColorDots();
+        renderCustomPreview();
+      });
+
+      charmLibraryEl.addEventListener("click", (event) => {
+        const target = event.target;
+        if (!(target instanceof HTMLElement)) return;
+        const btn = target.closest("button[data-charm]");
+        if (!btn) return;
+
+        const charm = btn.dataset.charm;
+        if (!charm) return;
+
+        state.custom.charms.push(charm);
+        renderSelectedCharmList();
+        renderCustomPreview();
+      });
+
+      selectedCharmList.addEventListener("click", (event) => {
+        const target = event.target;
+        if (!(target instanceof HTMLElement)) return;
+
+        const removeBtn = target.closest("button[data-remove]");
+        if (removeBtn) {
+          const index = Number(removeBtn.dataset.remove);
+          state.custom.charms.splice(index, 1);
+          renderSelectedCharmList();
+          renderCustomPreview();
+          return;
+        }
+
+        const moveBtn = target.closest("button[data-move]");
+        if (!moveBtn) return;
+
+        const direction = moveBtn.dataset.move;
+        const index = Number(moveBtn.dataset.index);
+        const swapIndex = direction === "up" ? index - 1 : index + 1;
+
+        if (swapIndex < 0 || swapIndex >= state.custom.charms.length) return;
+
+        const tmp = state.custom.charms[index];
+        state.custom.charms[index] = state.custom.charms[swapIndex];
+        state.custom.charms[swapIndex] = tmp;
+
+        renderSelectedCharmList();
+        renderCustomPreview();
+      });
+
+      customName.addEventListener("input", () => {
+        state.custom.text = customName.value;
+        renderCustomPreview();
+      });
+
+      addCustomToCart.addEventListener("click", addCustomDesignToCart);
+
+      contactForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        alert(t("contact.sent"));
+        contactForm.reset();
+      });
+    }
+
+    function initialize() {
+      renderColorDots();
+      renderCharmLibrary();
+      renderSelectedCharmList();
+      customName.value = state.custom.text;
+      initializeEvents();
+      renderI18n();
+    }
+
+    initialize();
+  </script>
+</body>
+</html>
